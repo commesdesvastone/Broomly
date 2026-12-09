@@ -157,7 +157,7 @@ function Invoke-Worker([string]$Mode, [int[]]$Indices, $Queue) {
             foreach ($it in (Get-CategoryItems $cat)) { if (-not (Remove-ItemSafe $it)) { $locked++ } }
         }
         $now = Measure-Category $cat
-        $Queue.Enqueue(@{ Type = 'cleaned'; Index = $i; Bytes = $now; Freed = [math]::Max(0, $was - $now); Locked = $locked })
+        $Queue.Enqueue(@{ Type = 'cleaned'; Index = $i; Bytes = $now; Freed = [math]::Max([double]0, $was - $now); Locked = $locked })
     }
-    $Queue.Enqueue(@{ Type = 'done'; Mode = 'clean'; Freed = [math]::Max(0, (Get-SysFree) - $before) })
+    $Queue.Enqueue(@{ Type = 'done'; Mode = 'clean'; Freed = [math]::Max([double]0, (Get-SysFree) - $before) })
 }

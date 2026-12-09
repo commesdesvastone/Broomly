@@ -115,7 +115,7 @@ function Get-SampleHash([string]$path) {
         $chunk = 1MB
         $buf = New-Object byte[] $chunk
         $ms = New-Object System.IO.MemoryStream
-        foreach ($pos in @(0, [long][math]::Max(0, ($len / 2) - $chunk / 2), [long][math]::Max(0, $len - $chunk))) {
+        foreach ($pos in @(0, [long][math]::Max([double]0, ($len / 2) - $chunk / 2), [long][math]::Max([double]0, $len - $chunk))) {
             [void]$fs.Seek($pos, 'Begin')
             $r = $fs.Read($buf, 0, $chunk)
             $ms.Write($buf, 0, $r)

@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
-$version = '1.0.0'
+$version = '1.0.1'
 $setup = Join-Path $root "dist\BroomlySetup-$version.exe"
 if (-not (Test-Path $setup)) { & (Join-Path $root 'build.ps1') }
 
@@ -24,27 +24,29 @@ if (-not $login) { throw 'Не вдалося отримати акаунт GitH
 
 git config --local user.name $login
 git config --local user.email "$id+$login@users.noreply.github.com"
-git config --local --replace-all credential.helper ''
+git config --local --unset-all credential.helper
 git config --local --add credential.helper "!'C:/Program Files/GitHub CLI/gh.exe' auth git-credential"
 
 git add -A
-if (-not (git rev-parse --verify HEAD 2>$null)) { git commit -q -m "Broomly $version" }
+if (git status --porcelain) { git commit -q -m "Broomly $version" }
 
 & $gh repo view "$login/Broomly" *> $null
 if ($LASTEXITCODE -ne 0) {
-    & $gh repo create Broomly --public --description 'Чищення та огляд ПК для Windows 10/11' --homepage ''
+    & $gh repo create Broomly --public --description 'Чищення та огляд ПК для Windows 10/11'
+    if ($LASTEXITCODE -ne 0) { throw 'Не вдалося створити репозиторій' }
 }
 if (-not (git remote 2>$null | Select-String -SimpleMatch 'origin')) { git remote add origin "https://github.com/$login/Broomly.git" }
 git push -u origin main
+if ($LASTEXITCODE -ne 0) { throw 'Не вдалося завантажити код' }
 
 $notes = @"
-Перший реліз Broomly.
+**Виправлено:** помилка «Cannot convert argument "val2" … to type System.Int32» під час перевірки чи чищення, коли кеш або звільнене місце були більші за 2 ГБ.
 
-**Що вміє:** огляд ПК з оцінкою й порадами, чищення кешів і тимчасових файлів (лише програм, які є на комп'ютері), великі файли, безпечний пошук дублікатів, автозапуск, розклад автоматичного чищення, глибоке чищення Windows.
+**Як встановити:** завантаж ``BroomlySetup-$version.exe`` і запусти. Права адміністратора не потрібні. Якщо Broomly вже встановлений, нова версія просто встановиться поверх старої.
 
-**Як встановити:** завантаж ``BroomlySetup-$version.exe`` і запусти. Права адміністратора не потрібні.
-
-Інсталятор не підписаний, тому Windows SmartScreen може попередити: «Докладніше» → «Виконати в будь-якому разі».
+Інсталятор не підписаний цифровим сертифікатом:
+- якщо з'явилось **SmartScreen** («Windows захистив ваш комп'ютер»), натисни «Докладніше» → «Виконати в будь-якому разі»;
+- якщо з'явилось **«Інтелектуальне керування програмами заблокувало…»**, то непідписані програми на цьому ПК не запускаються взагалі. Їх можна дозволити лише вимкнувши цей захист: «Безпека Windows» → «Керування програмами й браузером» → «Параметри інтелектуального керування програмами» → «Вимкнуто». У багатьох версіях Windows увімкнути його назад можна лише перевстановленням Windows.
 "@
 & $gh release create "v$version" $setup "$setup.sha256" --title "Broomly $version" --notes $notes
 "ГОТОВО: https://github.com/$login/Broomly/releases/tag/v$version"

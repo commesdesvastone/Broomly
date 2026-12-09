@@ -33,7 +33,7 @@ if ($WinSxS) {
     Dism.exe /Online /Cleanup-Image /StartComponentCleanup
 }
 
-$freed = [math]::Max(0, (Get-PSDrive ($env:SystemDrive.TrimEnd(':'))).Free - $before)
+$freed = [math]::Max([double]0, (Get-PSDrive ($env:SystemDrive.TrimEnd(':'))).Free - $before)
 try { $dd = Join-Path $env:LOCALAPPDATA 'Broomly'; if (-not (Test-Path $dd)) { New-Item -ItemType Directory $dd -Force | Out-Null }; Add-Content -Path (Join-Path $dd 'history.log') -Value ("{0}`t{1}`tadmin" -f (Get-Date -Format 'dd.MM.yyyy HH:mm'), $freed) -Encoding UTF8 } catch {}
 Write-Host ''
 Write-Host ('Готово! Звільнено {0:N2} ГБ. Вільно на системному диску: {1:N1} ГБ' -f ($freed / 1GB), ((Get-PSDrive ($env:SystemDrive.TrimEnd(':'))).Free / 1GB)) -ForegroundColor Green

@@ -13,7 +13,7 @@ for ($i = 0; $i -lt $Categories.Count; $i++) {
     if ($app) { $skipped += $app; continue }
     foreach ($it in (Get-CategoryItems $cat)) { [void](Remove-ItemSafe $it) }
 }
-$freed = [math]::Max(0, (Get-SysFree) - $before)
+$freed = [math]::Max([double]0, (Get-SysFree) - $before)
 Add-History $freed 'auto'
 
 try {

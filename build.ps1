@@ -1,7 +1,7 @@
 ﻿# Збирає dist\BroomlySetup-<версія>.exe. Потрібен лише Windows 10/11 (компілятор C# з .NET Framework 4).
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$version = '1.0.0'
+$version = '1.0.1'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
 

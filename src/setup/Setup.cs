@@ -14,12 +14,12 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Broomly Setup")]
 [assembly: AssemblyProduct("Broomly")]
 [assembly: AssemblyDescription("Broomly installer")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 static class Setup
 {
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Broomly";
     const string TaskName = "Broomly-Auto";
 
